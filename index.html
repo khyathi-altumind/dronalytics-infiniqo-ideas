@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dronalytics and Infiniqo ideas</title>
+<meta name="claude:search" content="Clickable concept page with four tabs showing four ways Dronalytics and Infiniqo could work together to prepare nurses and physiotherapists for work and life in Germany. Each tab explains what it shows, has short playable German scenarios (workplace, cultural fit, slang, emergencies, interviews) and a report or analytics view. Minimal navy and teal interface. All data is demonstration data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: navy ink, teal accent, light grey ground. Single column, tabs on top, dark scene panels for Infiniqo. */
+:root{--bg:#f4f6f8;--card:#fff;--ink:#0f2340;--mute:#5b6b7f;--line:#dde3ea;--accent:#0e8f8a;--accent-soft:#e0f3f2;--navy:#0f2340;--navy-ink:#e8eef6;
+--dev:#b4413a;--dev-bg:#fbe9e7;--eme:#9a6a00;--eme-bg:#fdf1d6;--pro:#235fa8;--pro-bg:#e3eefb;--str:#1f7a45;--str-bg:#e1f3e8;
+--tp:#3b4fc4;--tp-bg:#e8ebfb;--tc:#8a5a00;--tc-bg:#fff0cf;
+--font:"Source Sans 3",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0c1624;--card:#142238;--ink:#e8eef6;--mute:#9db0c7;--line:#27384f;--accent:#3cc4bd;--accent-soft:#12383a;--navy:#0a1220;--navy-ink:#e8eef6;
+--dev:#ff9a92;--dev-bg:#3a1c1b;--eme:#f2c35b;--eme-bg:#3a2e10;--pro:#8dbcf2;--pro-bg:#17304d;--str:#7fd6a1;--str-bg:#14341f;--tp:#a9b4ff;--tp-bg:#222a5a;--tc:#f2c35b;--tc-bg:#3a2e10}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0c1624;--card:#142238;--ink:#e8eef6;--mute:#9db0c7;--line:#27384f;--accent:#3cc4bd;--accent-soft:#12383a;--navy:#0a1220;--navy-ink:#e8eef6;
+--dev:#ff9a92;--dev-bg:#3a1c1b;--eme:#f2c35b;--eme-bg:#3a2e10;--pro:#8dbcf2;--pro-bg:#17304d;--str:#7fd6a1;--str-bg:#14341f;--tp:#a9b4ff;--tp-bg:#222a5a;--tc:#f2c35b;--tc-bg:#3a2e10}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.5}
+h1,h2,h3{text-wrap:balance;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:1000px;margin:0 auto;padding:20px 16px 56px}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between}
+.top h1{font-size:22px;font-weight:700}
+.top p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:none;padding:7px 14px;font-size:14px;color:var(--mute)}
+.seg button[aria-pressed="true"]{background:var(--navy);color:var(--navy-ink)}
+.tabs{display:flex;gap:4px;margin:20px 0 0;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{border:0;background:none;padding:10px 16px;font-weight:600;color:var(--mute);border-bottom:3px solid transparent;white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 0;font-size:13px;color:var(--mute)}
+.tag{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.t-e{background:var(--accent-soft);color:var(--accent)}
+.t-p{background:var(--tp-bg);color:var(--tp)}
+.t-c{background:var(--tc-bg);color:var(--tc)}
+.demo{font-size:11.5px;font-weight:600;color:var(--mute);border:1px dashed var(--line);padding:1px 8px;border-radius:99px}
+</style>
+<div class="wrap" id="app"></div>
+<style>
+.intro{margin:20px 0 4px}
+.intro h2{font-size:21px}
+.intro p{margin:6px 0 0;color:var(--mute);max-width:72ch}
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.role{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.role b{display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.role span{font-size:14px}
+.show{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;background:var(--accent-soft);border-radius:12px;margin:0 0 18px;overflow:hidden}
+.show>div{padding:12px 14px;font-size:14px}
+.show>div+div{border-left:1px solid var(--line)}
+.show b{display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);margin-bottom:3px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.stack{display:flex;flex-direction:column;gap:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.between{justify-content:space-between}
+.mute{color:var(--mute)}
+.small{font-size:13px}
+.label{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.stepper{display:flex;gap:6px;margin:6px 0 4px;flex-wrap:wrap}
+.stepper button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:5px 14px;font-size:14px;color:var(--mute)}
+.stepper button[aria-current="step"]{background:var(--navy);color:var(--navy-ink);border-color:var(--navy)}
+.stepper button:disabled{opacity:.5;cursor:not-allowed}
+.cap{font-size:14px;color:var(--mute);margin:0 0 14px}
+.btn{border:1px solid var(--navy);background:var(--navy);color:var(--navy-ink);border-radius:8px;padding:8px 16px;font-weight:600;font-size:15px}
+.btn.alt{background:none;color:var(--ink);border-color:var(--line)}
+.btn.teal{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.band{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 10px;border-radius:99px;white-space:nowrap}
+.b-Developing{background:var(--dev-bg);color:var(--dev)}
+.b-Emerging{background:var(--eme-bg);color:var(--eme)}
+.b-Proficient{background:var(--pro-bg);color:var(--pro)}
+.b-Strong{background:var(--str-bg);color:var(--str)}
+.b-Pending{background:var(--bg);color:var(--mute);border:1px dashed var(--line)}
+.skill{padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.skill b{display:block;margin-bottom:6px}
+.skill .num{font-size:13px;color:var(--mute);margin-top:4px}
+.ph{border:1px dashed var(--tc);background:var(--tc-bg);color:var(--tc);border-radius:8px;padding:8px 12px;font-size:13px;font-weight:600}
+.note{border-left:3px solid var(--accent);padding:6px 12px;background:var(--accent-soft);border-radius:0 8px 8px 0;font-size:14px}
+.note.warn{border-color:var(--eme);background:var(--eme-bg)}
+.cta{margin-top:24px;padding:14px 16px;border:1px dashed var(--line);border-radius:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13px;border:1px solid var(--line);border-radius:99px;padding:2px 10px;background:var(--card)}
+ul.plain{margin:6px 0 0;padding-left:20px;font-size:14px}
+@media (max-width:760px){.grid2,.grid3,.grid4,.roles,.show{grid-template-columns:1fr 1fr}.show>div+div{border-left:0}}
+@media (max-width:500px){.grid2,.grid3,.grid4,.roles,.show{grid-template-columns:1fr}}
+</style>
+<style>
+.room{background:#0f2340;color:#e8eef6;border-radius:12px;padding:16px;border:1px solid #27384f}
+.room .label{color:#8fa6c2}
+.room .ward{display:flex;gap:10px;align-items:center;margin-bottom:12px;font-size:13px;color:#8fa6c2}
+.bubble{background:#1b3354;border-radius:12px 12px 12px 2px;padding:12px 14px;max-width:64ch}
+.bubble .en{color:#9fb6d3;font-size:14px;margin-top:6px;border-top:1px solid #2c4568;padding-top:6px}
+.opts{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.opt{text-align:left;background:transparent;border:1px solid #3a557c;color:#e8eef6;border-radius:10px;padding:10px 12px}
+.opt:hover:not(:disabled){border-color:#3cc4bd}
+.opt[aria-pressed="true"]{background:#16466a;border-color:#3cc4bd}
+.opt:disabled{cursor:default;opacity:.75}
+.opt small{display:block;color:#9fb6d3;margin-top:2px}
+.fb{margin-top:12px;font-size:14px;padding:8px 12px;border-radius:8px;background:#12263f;border:1px solid #2c4568}
+.dots{display:flex;gap:6px}
+.dots i{width:26px;height:5px;border-radius:3px;background:#2c4568}
+.dots i.on{background:#3cc4bd}
+.link{background:none;border:0;color:#7fd0ff;text-decoration:underline;padding:0;font-size:13px}
+.room .btn{background:#3cc4bd;border-color:#3cc4bd;color:#06202b}
+.room .btn.alt{background:none;color:#e8eef6;border-color:#3a557c}
+.room textarea{width:100%;min-height:90px;background:#12263f;color:#e8eef6;border:1px solid #3a557c;border-radius:10px;padding:10px;font:inherit}
+.room .tg{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:99px;background:#2c4568;color:#cfe0f5}
+.wave{display:flex;gap:3px;align-items:center;height:40px}
+.wave i{width:4px;background:#3cc4bd;border-radius:2px;animation:w 1s ease-in-out infinite}
+@keyframes w{0%,100%{height:6px}50%{height:34px}}
+.mini{display:flex;gap:6px;flex-wrap:wrap}
+.mini button{border:1px solid #3a557c;background:none;color:#e8eef6;border-radius:99px;padding:4px 12px;font-size:13px}
+.mini button[aria-pressed="true"]{background:#16466a;border-color:#3cc4bd}
+</style>
+<style>
+.line{display:flex;gap:10px}
+.node{flex:1;min-width:0;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 12px}
+.node[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.node b{font-size:18px;display:block}
+.node .st{font-size:12px;font-weight:600;color:var(--mute)}
+.node.done .st{color:var(--str)}
+.node.cur .st{color:var(--accent)}
+.node:disabled{opacity:.5;cursor:not-allowed}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin-bottom:12px}
+.flow .f{flex:1;min-width:150px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 12px;font-size:14px}
+.flow .f b{display:block}
+.flow .f[aria-current="step"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.flow .arr{align-self:center;color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+tr[data-a]{cursor:pointer}
+tr.sel{background:var(--accent-soft)}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+.bar.alt i{background:var(--tp)}
+.dim{display:grid;grid-template-columns:minmax(0,1fr) 90px 80px;gap:10px;align-items:center;padding:6px 0;font-size:14px}
+.check{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.check li::before{content:"✓ ";color:var(--str);font-weight:700}
+.check.no li::before{content:"✕ ";color:var(--dev)}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px}
+.scn{display:flex;gap:8px;flex-wrap:wrap}
+.scn button{flex:1;min-width:190px;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;font-size:14px}
+.scn button[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.scn button:disabled{opacity:.5;cursor:not-allowed}
+.scn b{display:block}
+.scn span{font-size:12px;color:var(--mute)}
+.gl{display:grid;grid-template-columns:130px 1fr;gap:4px 12px;font-size:14px}
+.gl b{color:var(--ink)}
+.chrome{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:7px 14px;border-radius:8px;font-size:13px;margin:0 0 8px}
+.chrome b{letter-spacing:.08em}
+.chrome.cd{background:var(--accent);color:#fff}
+.chrome.ci{background:#0f2340;color:#8fd8ff;border:1px solid #27384f}
+.inj{background:#4a2d12;color:#ffd9a8;border:1px solid #7a4a1d;border-radius:8px;padding:6px 10px;font-size:13px;margin-bottom:10px}
+</style>
+<script>
+var T={e:["Existing Dronalytics","t-e"],p:["Proposed joint","t-p"],c:["To be confirmed","t-c"]};
+function tag(k){return '<span class="tag '+T[k][1]+'">'+T[k][0]+'</span>';}
+function band(n){return n>=75?"Strong":n>=60?"Proficient":n>=40?"Emerging":"Developing";}
+function bandQ(q){return ["Developing","Emerging","Proficient"][q];}
+function chip(b){return '<span class="band b-'+b+'">'+b+'</span>';}
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c];});}
+var RANK={Developing:0,Emerging:1,Proficient:2,Strong:3};
+
+var LANG={A1:[58,54,47,45],A2:[66,62,60,58],B1:[78,74,81,76],B2:[72,70,68,66]};
+var SK=["Reading","Listening","Writing","Speaking"];
+
+var P={
+nurse:{name:"Ananya Sharma",role:"Nurse",place:"Ward, German hospital",title:"Patient admission",
+ tok:{name:"Ananya Sharma",dr:"Pflegefachkraft",role:"nurse",unit:"auf einer Intensivstation",unitEn:"in an intensive care unit"},
+ steps:[
+ {dim:"Patient communication",line:["Guten Morgen. Ich habe seit gestern starke Schmerzen im rechten Bein.","Good morning. Since yesterday I have had severe pain in my right leg."],
+  opts:[{de:"Guten Morgen, ich bin Ananya, Pflegefachkraft. Wo genau tut es weh?",en:"Good morning, I am Ananya, a nurse. Where exactly does it hurt?",q:2,fb:"Introduces self and asks a focused follow-up question."},
+        {de:"Guten Morgen. Haben Sie Fieber?",en:"Good morning. Do you have a fever?",q:1,fb:"Relevant question, but no introduction and the pain is not explored first."},
+        {de:"Ja, ja. Setzen Sie sich bitte.",en:"Yes, yes. Please sit down.",q:0,fb:"Does not acknowledge the complaint."}]},
+ {dim:"Understanding patient needs",line:["Hier, an der Wade. Und seit heute Morgen ist es schlimmer geworden.","Here, at the calf. And since this morning it has got worse."],
+  opts:[{de:"Danke. Auf einer Skala von 0 bis 10: Wie stark ist der Schmerz jetzt?",en:"Thank you. On a scale of 0 to 10: how strong is the pain now?",q:2,fb:"Picks up the change and asks for a measurable answer."},
+        {de:"Das tut mir leid. Haben Sie Schmerzmittel genommen?",en:"I am sorry. Did you take painkillers?",q:1,fb:"Empathetic, but ignores that the pain has increased."},
+        {de:"Das ist normal.",en:"That is normal.",q:0,fb:"Dismisses new information from the patient."}]},
+ {dim:"Clarity and unexpected input",line:["Entschuldigung, was passiert jetzt? Ich habe das nicht verstanden.","Sorry, what happens now? I did not understand that."],
+  opts:[{de:"Natürlich. Zuerst messe ich Ihren Blutdruck. Danach kommt die Ärztin und untersucht Ihr Bein. Ist das verständlich?",en:"Of course. First I measure your blood pressure. Then the doctor comes and examines your leg. Is that clear?",q:2,fb:"Rephrases simply, in order, and checks understanding."},
+        {de:"Die Ärztin kommt gleich zur Untersuchung und zur Anamnese.",en:"The doctor is coming for the examination and the history.",q:1,fb:"Same level of language, with jargon the patient may not know."},
+        {de:"Das habe ich doch gerade gesagt.",en:"I just said that.",q:0,fb:"Does not rephrase and may discourage the patient."}]}]},
+physio:{name:"Rahul Patil",role:"Physiotherapist",place:"Physiotherapy practice",title:"Initial consultation",
+ tok:{name:"Rahul Patil",dr:"Physiotherapeut",role:"physiotherapist",unit:"in einer orthopädischen Praxis",unitEn:"in an orthopaedic practice"},
+ steps:[
+ {dim:"Patient communication",line:["Guten Tag. Mein Knie tut weh, besonders wenn ich Treppen steige.","Good day. My knee hurts, especially when I climb stairs."],
+  opts:[{de:"Guten Tag, ich bin Rahul, Physiotherapeut. Seit wann haben Sie die Schmerzen?",en:"Good day, I am Rahul, physiotherapist. Since when have you had the pain?",q:2,fb:"Introduces self and asks about onset."},
+        {de:"Welches Knie? Links oder rechts?",en:"Which knee? Left or right?",q:1,fb:"Useful detail, but no greeting or introduction."},
+        {de:"Treppen sind schlecht für das Knie.",en:"Stairs are bad for the knee.",q:0,fb:"A statement, not a question. Does not gather information."}]},
+ {dim:"Understanding patient needs",line:["Seit etwa drei Wochen. Nach dem Sport ist es schlimmer, und ich kann nicht mehr lange gehen.","For about three weeks. After sport it is worse, and I can no longer walk for long."],
+  opts:[{de:"Danke. Wo genau spüren Sie den Schmerz, vorne oder an der Seite? Und wie stark ist er von 0 bis 10?",en:"Thank you. Where exactly do you feel it, front or side? And how strong is it from 0 to 10?",q:2,fb:"Asks for location and intensity, builds on what was said."},
+        {de:"Haben Sie schon Medikamente genommen?",en:"Have you already taken medication?",q:1,fb:"Relevant, but skips the walking limitation."},
+        {de:"Dann machen Sie weniger Sport.",en:"Then do less sport.",q:0,fb:"Gives advice before understanding the problem."}]},
+ {dim:"Clarity and unexpected input",line:["Entschuldigung, wie genau soll ich die Übung machen? Ich verstehe das nicht.","Sorry, how exactly should I do the exercise? I do not understand."],
+  opts:[{de:"Ich zeige es Ihnen. Setzen Sie sich auf den Stuhl und strecken Sie langsam das Bein nach vorne. Zählen Sie bis fünf. Können Sie es einmal versuchen?",en:"I will show you. Sit on the chair and slowly stretch your leg forward. Count to five. Can you try once?",q:2,fb:"Demonstrates, uses simple steps and checks by asking the patient to try."},
+        {de:"Bitte aktivieren Sie den Quadrizeps und halten Sie die Spannung.",en:"Please activate the quadriceps and hold the tension.",q:1,fb:"Correct but technical. The patient already said they did not understand."},
+        {de:"Machen Sie einfach die Übung auf dem Blatt.",en:"Just do the exercise on the sheet.",q:0,fb:"Does not explain or check understanding."}]}]}
+};
+
+/* Shared scenes */
+var SC={
+team:{place:"Team room, start of shift, 8:02",turns:[
+ {dim:"Punctuality and ownership",line:["Ah, da bist du ja. Es ist kurz nach acht, und wir haben schon angefangen.","Ah, there you are. It is just after eight and we have already started."],
+  opts:[{de:"Entschuldigung, ich bin zu spät. Das passiert nicht wieder. Was habe ich verpasst?",en:"Sorry, I am late. It will not happen again. What did I miss?",q:2,fb:"Takes ownership and asks how to catch up. Punctuality means arriving a few minutes early."},
+        {de:"Tut mir leid. Wo soll ich meine Sachen hinlegen?",en:"Sorry. Where should I put my things?",q:1,fb:"Apologises, but does not take ownership of the lateness."},
+        {de:"Der Bus war spät. Das ist nicht meine Schuld.",en:"The bus was late. It is not my fault.",q:0,fb:"Excuses instead of owning it. Lateness is taken seriously in German workplaces."}]},
+ {dim:"Clarifying directly and Sie/du",line:["Guten Morgen. Könnten Sie bitte Raum zwei für den nächsten Patienten vorbereiten? Und sagen Sie mir bitte sofort, wenn Sie etwas nicht verstehen.","Good morning. Could you prepare room two for the next patient? And please tell me straight away if you do not understand something."],speaker:"Dr. Weber, senior, uses Sie",
+  opts:[{de:"Gerne. Eine Frage: Welches Material brauche ich für diesen Patienten?",en:"Gladly. One question: what material do I need for this patient?",q:2,fb:"Agrees and asks a direct question, which is expected and valued."},
+        {de:"Okay, du sagst mir bitte, was ich brauche.",en:"Okay, please tell me (du) what I need.",q:1,fb:"Asks, but uses du with a senior colleague who used Sie."},
+        {de:"Ja, ja.",en:"Yes, yes.",q:0,fb:"Nodding without confirming understanding can read as disengaged. Direct clarification is expected."}]}]},
+slang:{place:"Break room, informal conversation",turns:[
+ {dim:"Understanding colloquial German",line:["Moin! Alles klar bei dir? Bock auf einen Kaffee in der Pause?","Hi! All good with you? Fancy a coffee at break?"],
+  opts:[{de:"Moin! Gerne. Aber was heißt „Bock auf“? Das kenne ich nicht.",en:"Hi! Gladly. But what does 'Bock auf' mean? I do not know it.",q:2,fb:"Greets back and asks about the unknown phrase. 'Bock haben' means to feel like doing something."},
+        {de:"Ja, gerne. Ich komme gleich.",en:"Yes, gladly. I will come soon.",q:1,fb:"Understood the gist, but sounds a little stiff for a casual invitation."},
+        {de:"Nein danke, ich trinke keinen Kaffee mit Ihnen.",en:"No thank you, I do not drink coffee with you.",q:0,fb:"Misreads a friendly invitation and answers formally."}]},
+ {dim:"Reading tone and informal phrases",line:["Boah, die Schicht war heute der Wahnsinn. Der Chef hat total genervt, aber egal, passt schon.","Wow, the shift was crazy today. The boss was really annoying, but never mind, it is fine."],
+  opts:[{de:"Das klingt anstrengend. Was ist denn passiert?",en:"That sounds exhausting. What happened?",q:2,fb:"Reads the tone and responds naturally. 'Passt schon' means it is fine."},
+        {de:"Ja, ja. Wahnsinn.",en:"Yes, yes. Crazy.",q:1,fb:"Safe, but does not engage with the colleague."},
+        {de:"Das tut mir leid. Ich rufe den Chef an.",en:"I am sorry. I will call the boss.",q:0,fb:"Takes 'genervt' and 'passt schon' literally and overreacts."}]}]}
+};
+var GLOSS=[["Moin","Northern German greeting, any time of day. Elsewhere you hear Servus or Hallo."],["Bock haben","To feel like doing something. Informal."],["Wahnsinn","Literally madness. Used for anything intense or crazy."],["passt schon","It is fine, no problem."],["genervt","Annoyed."]];
+
+var PK={
+1:{name:"Everyday survival simulator",sub:"Life in Germany",
+ problem:"Candidates can finish their German training and still struggle with everyday situations after arriving in Germany.",
+ solution:"A virtual Germany where learners handle everyday situations entirely in German. The learner has a virtual identity and a set of daily objectives.",
+ ex:["Instructions from service providers","Speaking to a landlord","Visiting a supermarket","Public transport announcements","Registering at a local office","Booking an appointment","Communicating with neighbours"],
+ inf:["Creates the simulated environment and characters","Builds interconnected everyday scenarios","Introduces unexpected situations"],
+ dro:["Evaluates practical German usage","Measures comprehension and conversational ability","Identifies areas where the learner needs help"],
+ scenes:{a:{label:"Register at the local office",place:"Phone call to the Bürgeramt",turns:[
+  {dim:"Stating the purpose",line:["Bürgeramt Mitte, guten Tag. Was kann ich für Sie tun?","Citizens' office, good day. What can I do for you?"],
+   opts:[{de:"Guten Tag. Ich möchte mich anmelden und brauche einen Termin. Ich bin neu in der Stadt.",en:"Good day. I want to register and need an appointment. I am new in the city.",q:2,fb:"Clear purpose and context."},
+         {de:"Hallo. Termin, bitte.",en:"Hello. Appointment, please.",q:1,fb:"Understood, but too abrupt and does not say what for."},
+         {de:"Ich habe ein Problem mit meiner Wohnung.",en:"I have a problem with my flat.",q:0,fb:"Wrong topic for this office."}]},
+  {dim:"Confirming dates and documents",line:["Der nächste freie Termin ist Dienstag um 9 Uhr oder Donnerstag um 14 Uhr. Bringen Sie Ihren Pass und die Wohnungsgeberbestätigung mit.","The next free slot is Tuesday at 9 or Thursday at 2 pm. Bring your passport and the landlord confirmation."],
+   opts:[{de:"Dienstag um 9 Uhr passt. Ich bringe den Pass und die Wohnungsgeberbestätigung mit. Habe ich das richtig verstanden?",en:"Tuesday at 9 suits me. I bring the passport and the landlord confirmation. Did I understand correctly?",q:2,fb:"Chooses a slot, repeats the documents and checks understanding."},
+         {de:"Dienstag, okay. Was muss ich mitbringen?",en:"Tuesday, okay. What do I have to bring?",q:1,fb:"Missed the document list that was just given."},
+         {de:"Ja, ja, danke.",en:"Yes, yes, thanks.",q:0,fb:"Confirms neither date nor documents. Risk of a wasted trip."}]}]},
+ b:{label:"Talk to the landlord",place:"Phone call from the landlord",turns:[
+  {dim:"Describing a problem",line:["Guten Abend, hier ist Herr Becker. Sie haben mir geschrieben, dass die Heizung nicht funktioniert?","Good evening, this is Mr Becker. You wrote that the heating is not working?"],
+   opts:[{de:"Guten Abend, Herr Becker. Ja, seit zwei Tagen wird die Heizung im Wohnzimmer nicht warm. Können Sie jemanden schicken?",en:"Good evening, Mr Becker. Yes, for two days the living room heating has not warmed up. Can you send someone?",q:2,fb:"Describes the problem, its duration and the request."},
+         {de:"Ja, kaputt. Bitte schnell.",en:"Yes, broken. Quickly please.",q:1,fb:"Understandable, but missing detail and polite phrasing."},
+         {de:"Nein, alles gut.",en:"No, all good.",q:0,fb:"Contradicts own message."}]},
+  {dim:"Negotiating a time politely",line:["Ich schicke den Hausmeister morgen zwischen 10 und 12 Uhr. Sind Sie zu Hause?","I will send the caretaker tomorrow between 10 and 12. Will you be home?"],
+   opts:[{de:"Bis 11 Uhr bin ich bei der Arbeit. Geht es auch ab 12 Uhr? Dann bin ich zu Hause.",en:"Until 11 I am at work. Is 12 onwards possible? Then I am home.",q:2,fb:"Explains the conflict and offers an alternative."},
+         {de:"Okay, danke. Bis morgen.",en:"Okay, thanks. See you tomorrow.",q:1,fb:"Accepts without confirming availability."},
+         {de:"Das ist zu früh. Kommen Sie nicht.",en:"That is too early. Do not come.",q:0,fb:"Blunt refusal with no alternative."}]}]}}},
+2:{name:"Emergency communication and escalation simulator",sub:"Under pressure",
+ problem:"A professional might communicate adequately in normal circumstances but struggle to communicate clearly when a situation becomes urgent.",
+ solution:"A high-pressure communication simulator. The learner notices an unexpected patient-related issue and must communicate it to the right senior professional.",
+ ex:["Recognise that the situation needs escalation","Communicate the available information","Identify what they do not know","Seek appropriate assistance","Respond to follow-up questions","Communicate updates as it evolves"],
+ inf:["Creates evolving emergency scenarios","Introduces time-sensitive developments","Simulates multiple stakeholders"],
+ dro:["Evaluates communication accuracy","Measures prioritisation and escalation behaviour","Assesses clarity under pressure","Identifies gaps in professional German"]},
+3:{name:"Job interview and employer interaction simulator",sub:"Employer interaction",
+ problem:"Traditional mock interviews are difficult to standardise and evaluate consistently across hundreds of learners.",
+ solution:"A dynamic German-language interview with an AI interviewer who adapts the questions based on previous answers.",
+ ex:["Personal introduction","Educational background","Previous work experience","Why Germany","Strengths and weaknesses","Situational questions","Workplace conflict","Unexpected follow-ups"],
+ inf:["Builds the interview environment and dynamic interviewer","Develops branching interview journeys","Creates different interviewer personalities and question patterns"],
+ dro:["Evaluates language proficiency in context","Measures answer relevance and completeness","Evaluates confidence-related communication indicators","Scores responses against predefined rubrics","Tracks improvement between attempts"],
+ scene:{place:"Interview room, German employer",turns:[
+  {dim:"Introduction and background",line:["Guten Tag und willkommen. Bitte stellen Sie sich kurz vor.","Good day and welcome. Please introduce yourself briefly."],
+   opts:[{de:"Guten Tag, ich heiße {name}. Ich bin {dr} und habe vier Jahre Erfahrung {unit} in Indien. Ich lerne seit einem Jahr Deutsch.",en:"Good day, my name is {name}. I am a {role} with four years of experience {unitEn} in India. I have been learning German for a year.",q:2,fb:"Name, role, experience and language learning in a clear order."},
+         {de:"Hallo. Ich bin {name}. Ich komme aus Indien.",en:"Hello. I am {name}. I come from India.",q:1,fb:"Correct but too short, with no professional background."},
+         {de:"Ich möchte hier arbeiten, weil Deutschland gut ist.",en:"I want to work here because Germany is good.",q:0,fb:"Does not answer the question asked."}]},
+  {dim:"Motivation and relevance",line:["Warum möchten Sie in Deutschland arbeiten?","Why do you want to work in Germany?"],
+   opts:[{de:"Ich möchte mich fachlich weiterentwickeln. Ich habe Deutsch gelernt, um Patienten direkt zu verstehen und im Team zu arbeiten.",en:"I want to develop professionally. I learned German to understand patients directly and to work in a team.",q:2,fb:"Links motivation to the job and to language effort."},
+         {de:"Wegen des Gehalts und weil Deutschland ein gutes Land ist.",en:"Because of the salary and because Germany is a good country.",q:1,fb:"Honest but generic, with no link to the role."},
+         {de:"Meine Familie sagt, ich soll gehen.",en:"My family says I should go.",q:0,fb:"Does not show the candidate's own motivation."}]},
+  {dim:"Situational judgement",adapt:[["Ich habe Ihre Antwort nicht ganz verstanden. Versuchen wir eine andere Frage: Eine Kollegin dokumentiert etwas falsch. Was tun Sie?","I did not fully understand your answer. Let us try a different question: A colleague documents something incorrectly. What do you do?"],["Das war noch etwas allgemein. Ich frage konkreter: Eine Kollegin dokumentiert etwas falsch. Was tun Sie?","That was a bit general. I will be more specific: A colleague documents something incorrectly. What do you do?"],["Gut. Dann eine Situationsfrage: Eine Kollegin dokumentiert etwas falsch. Was tun Sie?","Good. Then a situational question: A colleague documents something incorrectly. What do you do?"]],
+   note:["Interviewer adapted: switched to a simpler question.","Interviewer adapted: asked a more concrete question.","Interviewer adapted: moved on to a harder question."],
+   opts:[{de:"Ich spreche zuerst ruhig mit der Kollegin und frage, ob sie den Fehler sehen kann. Wenn es um Patientensicherheit geht, informiere ich die Stationsleitung.",en:"I first talk calmly to the colleague and ask if she can see the mistake. If patient safety is involved, I inform the ward manager.",q:2,fb:"Collegial first step, escalates when safety is involved."},
+         {de:"Ich sage es sofort der Chefin.",en:"I tell the boss immediately.",q:1,fb:"Skips speaking to the colleague first. May be seen as less collegial."},
+         {de:"Ich mache nichts. Das ist nicht mein Problem.",en:"I do nothing. It is not my problem.",q:0,fb:"Ignores a patient-safety risk."}]}]}}
+};
+function sc2(){
+ if(S.prof==="nurse")return {place:"Night shift, ward",turns:[
+  {dim:"Recognising and escalating",line:["Herr Schulz in Bett 6 atmet sehr schnell und sagt: „Ich habe Druck auf der Brust.“ Der Oberpfleger, Herr Brandt, ist im Aufenthaltsraum.","Mr Schulz in bed 6 is breathing very fast and says: 'I have pressure on my chest.' The senior nurse, Mr Brandt, is in the staff room."],
+   opts:[{de:"Herr Brandt, ich brauche Sie sofort in Zimmer 6. Herr Schulz atmet schnell und hat Druck auf der Brust. Ich bleibe bei ihm.",en:"Mr Brandt, I need you in room 6 immediately. Mr Schulz is breathing fast and has chest pressure. I am staying with him.",q:2,fb:"Escalates at once with the key symptoms and own action."},
+         {de:"Herr Brandt, Herr Schulz geht es nicht gut. Können Sie bald kommen?",en:"Mr Brandt, Mr Schulz is not doing well. Can you come soon?",q:1,fb:"Signals a problem but not the symptoms or the urgency."},
+         {de:"Ich beobachte ihn noch ein bisschen und warte ab.",en:"I will observe him a little longer and wait.",q:0,fb:"Does not recognise the need to escalate."}]},
+  {dim:"Stating what is known and unknown",line:["Seit wann hat er die Beschwerden? Haben Sie schon Blutdruck und Sauerstoff gemessen?","Since when has he had the symptoms? Have you measured blood pressure and oxygen yet?"],
+   opts:[{de:"Seit etwa fünf Minuten. Den Blutdruck habe ich noch nicht gemessen. Ich weiß nicht, ob er Herzprobleme hat.",en:"For about five minutes. I have not measured blood pressure yet. I do not know if he has heart problems.",q:2,fb:"Answers directly and says what is not known."},
+         {de:"Seit fünf Minuten. Ich messe jetzt den Blutdruck.",en:"For five minutes. I am measuring blood pressure now.",q:1,fb:"Clear on timing, but does not state what is unknown."},
+         {de:"Ich glaube, seit einer Weile. Ich habe schon alles gemessen.",en:"I think for a while. I have already measured everything.",q:0,fb:"Vague, and claims measurements that were not taken."}]},
+  {dim:"Updating as the situation changes",line:["Die Ärztin ist unterwegs. Wie ist sein Zustand jetzt?","The doctor is on the way. How is his condition now?"],
+   opts:[{de:"Er atmet noch schnell. Sauerstoff 91 Prozent, Blutdruck 150 zu 90. Ich habe den Oberkörper hochgelagert.",en:"He is still breathing fast. Oxygen 91 percent, blood pressure 150 over 90. I have raised his upper body.",q:2,fb:"Gives current values and the action taken."},
+         {de:"Er atmet noch schnell, sonst weiß ich nichts Neues.",en:"He is still breathing fast, otherwise nothing new.",q:1,fb:"Partial update. No measurements or actions."},
+         {de:"Ich weiß nicht, ich habe nicht nachgeschaut.",en:"I do not know, I have not looked.",q:0,fb:"No update while the situation is evolving."}]}]};
+ return {place:"Treatment room, practice",turns:[
+  {dim:"Recognising and escalating",line:["Frau Hoffmann wird plötzlich blass und sagt: „Mir ist schwindelig, ich sehe alles unscharf.“ Die Ärztin, Frau Dr. Brandt, ist im Nebenraum.","Mrs Hoffmann suddenly goes pale and says: 'I feel dizzy, everything is blurry.' The doctor, Dr Brandt, is in the next room."],
+   opts:[{de:"Frau Dr. Brandt, bitte kommen Sie sofort in Raum zwei. Frau Hoffmann ist blass, ihr ist schwindelig und sie sieht unscharf. Ich lasse sie sitzen.",en:"Dr Brandt, please come to room two immediately. Mrs Hoffmann is pale, dizzy and sees blurred. I am keeping her seated.",q:2,fb:"Escalates at once with symptoms and own action."},
+         {de:"Frau Dr. Brandt, einer Patientin geht es nicht gut. Können Sie kommen?",en:"Dr Brandt, a patient is not well. Can you come?",q:1,fb:"Signals a problem but not the symptoms or the urgency."},
+         {de:"Ich warte kurz, vielleicht geht es vorbei.",en:"I will wait briefly, maybe it will pass.",q:0,fb:"Does not recognise the need to escalate."}]},
+  {dim:"Stating what is known and unknown",line:["Seit wann? Hat sie etwas gegessen oder getrunken, und nimmt sie Medikamente?","Since when? Has she eaten or drunk anything, and does she take medication?"],
+   opts:[{de:"Seit etwa zwei Minuten. Sie hat heute wenig getrunken. Ich weiß nicht, welche Medikamente sie nimmt.",en:"For about two minutes. She drank little today. I do not know what medication she takes.",q:2,fb:"Answers directly and says what is not known."},
+         {de:"Seit zwei Minuten. Ich frage sie nach Medikamenten.",en:"For two minutes. I will ask her about medication.",q:1,fb:"Clear on timing, but does not state what is unknown yet."},
+         {de:"Ich glaube, es ist schon länger so. Sie nimmt keine Medikamente.",en:"I think it has been longer. She takes no medication.",q:0,fb:"Vague on timing and states something that was not checked."}]},
+  {dim:"Updating as the situation changes",line:["Was sehen Sie jetzt? Kann sie sprechen und aufstehen?","What do you see now? Can she speak and stand up?"],
+   opts:[{de:"Sie spricht klar, ist aber noch blass. Aufstehen lasse ich sie nicht. Ich habe ihr Wasser gegeben und messe den Puls.",en:"She speaks clearly but is still pale. I am not letting her stand. I gave her water and am measuring the pulse.",q:2,fb:"Gives the current state and actions."},
+         {de:"Es geht ihr ein bisschen besser.",en:"She is a bit better.",q:1,fb:"Partial update. No detail on speech, standing or actions."},
+         {de:"Ich habe nicht geschaut.",en:"I have not looked.",q:0,fb:"No update while the situation is evolving."}]}]};
+}
+var ESC=["Recognises that escalation is needed","Communicates the available information","Identifies what is not known","Seeks appropriate assistance","Responds to follow-up questions","Communicates updates"],ESCT=[0,0,1,0,1,2];
+
+var MS=[
+ {k:"A1",name:"Foundation",obj:["Introductions and personal information","Basic requests","Daily routines"],cx:"1 character · scripted · no surprises",sim:"Introducing yourself to a colleague",
+  line:{nurse:["Hallo, ich bin Lena, die Stationsleitung. Wie heißen Sie?","Hello, I am Lena, the ward manager. What is your name?"],physio:["Guten Tag, ich bin Herr Keller. Ich habe einen Termin.","Good day, I am Mr Keller. I have an appointment."]},
+  lang:"Emerging",simb:"Proficient",strong:"Greets and introduces self clearly.",improve:"Spelling out names and numbers.",act:"Add short drills on spelling names and numbers aloud.",cohort:[62,71]},
+ {k:"A2",name:"Basic communication",obj:["Health, illness and appointments","Simple instructions","Work routines"],cx:"1 character · 1 unexpected request",sim:"Understanding a basic request",
+  line:{nurse:["Entschuldigung, ich habe Durst. Können Sie mir bitte Wasser bringen?","Excuse me, I am thirsty. Could you bring me some water?"],physio:["Mein Rücken tut weh. Hier, links.","My back hurts. Here, on the left."]},
+  lang:"Proficient",simb:"Emerging",strong:"Understands simple requests.",improve:"Confirming what was understood before acting.",act:"Add short role-plays on asking for repetition and confirming before the B1 module.",cohort:[70,48]},
+ {k:"B1",name:"Workplace communication",obj:["Longer conversations and explanations","Familiar workplace interactions","Asking follow-up questions"],cx:"1 character · follow-ups · new information mid-conversation",sim:"Patient conversation",
+  lang:"Strong",act:"Practise follow-up questions and explaining next steps in simple German.",cohort:[74,51]},
+ {k:"B2",name:"Complex professional communication",obj:["Detailed explanations","Handovers and documentation","Adjusting plans with people"],cx:"2 characters · time pressure · structured reporting",sim:"Handover or progress discussion",
+  lang:"Pending",act:"Practise structured handovers: who, what happened, what was done, what is next.",cohort:[null,null]}
+];
+function b2scene(){
+ if(S.prof==="nurse")return {place:"Ward, shift handover",turns:[{dim:"Structured handover",line:["Bett 4, Herr Wagner. Nach der Operation hatte er heute Nacht Fieber, und die Schmerzmittel wurden erhöht. Bitte gib das gleich an die Ärztin weiter.","Bed 4, Mr Wagner. After surgery he had a fever tonight and the painkillers were increased. Please pass this to the doctor soon."],
+  opts:[{de:"Bett 4, Herr Wagner. Fieber in der Nacht, Schmerzmittel erhöht. Ich sage der Ärztin Bescheid und messe die Temperatur noch einmal.",en:"Bed 4, Mr Wagner. Fever in the night, painkillers increased. I will tell the doctor and measure the temperature again.",q:2,fb:"Repeats the key facts and names next actions."},
+        {de:"Okay, Fieber. Ich sage es der Ärztin.",en:"Okay, fever. I will tell the doctor.",q:1,fb:"Understands, but drops the medication change and the patient identity."},
+        {de:"Ja, alles klar.",en:"Yes, all clear.",q:0,fb:"No confirmation of content. A handover needs key facts repeated."}]}]};
+ return {place:"Practice, therapy review",turns:[{dim:"Adjusting the plan with the patient",line:["Das Knie ist besser, aber bei der Übung spüre ich manchmal einen Stich. Soll ich etwas ändern?","The knee is better, but during the exercise I sometimes feel a sharp pain. Should I change something?"],
+  opts:[{de:"Gut, dass es besser ist. Wann genau spüren Sie den Stich, beim Beugen oder beim Strecken? Bis wir das wissen, machen wir die Übung kleiner.",en:"Good that it is better. When exactly do you feel the pain, bending or straightening? Until we know, we make the exercise smaller.",q:2,fb:"Acknowledges progress, asks a precise question and adjusts the plan."},
+        {de:"Der Stich ist nicht gut. Ich muss den Plan ändern.",en:"The sharp pain is not good. I must change the plan.",q:1,fb:"Recognises the concern but asks no detail and does not explain."},
+        {de:"Machen Sie die Übung einfach weiter.",en:"Just keep doing the exercise.",q:0,fb:"Ignores new pain."}]}]};
+}
+
+var CAND=[
+ {n:"Ananya Sharma",p:"Nurse",c:"B1",a:"Patient admission",st:"Evaluated",total:68,dims:[82,76,70,78,64],resp:"Guten Morgen, ich bin Ananya, Pflegefachkraft. Wo genau tut es weh? ... Zuerst messe ich Ihren Blutdruck, dann kommt die Ärztin.",path:"Intro, ask location, rephrase, check understanding",conf:"High",rev:"Not required"},
+ {n:"Rahul Patil",p:"Physiotherapist",c:"B1",a:"Physiotherapy consultation",st:"Evaluated",total:61,dims:[74,70,58,66,55],resp:"Seit wann haben Sie die Schmerzen? ... Bitte aktivieren Sie den Quadrizeps und halten Sie die Spannung.",path:"Intro, ask onset, technical instruction",conf:"Medium",rev:"Recommended: written note below threshold"},
+ {n:"Sneha Rao",p:"Nurse",c:"B2",a:"Shift handover",st:"Pending",total:0,dims:[0,0,0,0,0],resp:"",path:"",conf:"",rev:""}
+];
+var DIMS=["German comprehension","Spoken German","Written German","Task completion","Interaction handling"];
+var COH={
+ nurse:{"Patient admission":{v:[80,74,66,76,62],n:42,ins:["Learners understand familiar patient requests but struggle with unexpected follow-up questions.","Spoken responses are stronger than written documentation."]},
+        "Shift handover":{v:[70,68,58,64,55],n:38,ins:["Handover structure and priorities need more practice.","Understanding the outgoing colleague is stronger than the learner's own summary."]}},
+ physio:{"Initial consultation":{v:[78,72,64,72,60],n:24,ins:["Learners ask about pain but rarely about mobility limits.","Spoken responses are stronger than written notes."]},
+         "Exercise instruction":{v:[72,64,60,62,52],n:22,ins:["Explaining exercises in simple German needs the most practice.","Few learners check whether the patient understood."]}}
+};
+var CAP3=["The learner takes the whole assessment inside Infiniqo. Dronalytics is not involved at this point.","The evidence Infiniqo hands over. What AXON can export decides what Dronalytics can do. Flip the switch to see.","Dronalytics evaluates the evidence against agreed rubrics and shows its working.","Batch insights for the institute, built from the evaluations."];
+
+var S;
+function fresh(){S={prof:"nurse",tab:1,cefr:"B1",admin:false,asked:0,run:{},i1:{step:0,scene:0},i2:{step:0},i3:{step:0,evid:"dec",conf:null,confSet:false,stage3:false},i4:{pack:1,sub:"a",att:[]}};}
+fresh();
+function resetSims(){S.run={};S.i1={step:0,scene:0};S.i2={step:0};S.i3={step:0,evid:S.i3.evid,conf:null,confSet:false,stage3:false};S.i4.att=[];}
+
+function fill(s){var p=P[S.prof];return String(s).replace(/\{(\w+)\}/g,function(m,k){return p.tok[k]!==undefined?p.tok[k]:m;});}
+function getRun(k){if(!S.run[k])S.run[k]={i:0,picked:null,picks:[],en:false,done:false,n:1};return S.run[k];}
+
+function head(){
+ return '<div class="top"><div><h1>Dronalytics × Infiniqo</h1><p>Four ways the two could work together for nurses and physiotherapists going to Germany. Dronalytics is also called Dronafy.</p></div>'+
+ '<div class="seg" role="group" aria-label="Profession"><button data-a="prof" data-v="nurse" aria-pressed="'+(S.prof==="nurse")+'">Nurse</button><button data-a="prof" data-v="physio" aria-pressed="'+(S.prof==="physio")+'">Physiotherapist</button></div></div>'+
+ '<div class="tabs" role="tablist">'+[1,2,3,4].map(function(n){return '<button role="tab" data-a="tab" data-v="'+n+'" aria-selected="'+(S.tab===n)+'">Idea '+n+'</button>';}).join("")+'</div>'+
+ '<div class="legend">'+tag("e")+tag("p")+tag("c")+'<span class="demo">Demonstration data</span><span>German text is illustrative and needs native and clinical review.</span></div>';
+}
+function intro(t){return '<div class="intro"><h2>'+t+'</h2></div>';}
+function show(){return "";}
+function chrome(w,sub){var d=w==="D";return '<div class="chrome '+(d?"cd":"ci")+'"><b>'+(d?"DRONALYTICS":"INFINIQO · AXON")+'</b><span>'+sub+'</span></div>';}
+function cta(){
+ return '<div class="cta"><span class="small mute">Which of the four would you pilot first?</span>'+(S.asked===S.tab?'<span class="small"><b>Noted for the demo.</b> Nothing was sent.</span>':'<button class="btn alt" data-a="cta">Pilot this model</button>')+'</div>';
+}
+function bubble(ln,showEn,speaker){
+ return '<div class="bubble">'+(speaker?'<div class="small" style="color:#9fb6d3;margin-bottom:2px">'+esc(speaker)+'</div>':'')+'<div>'+esc(fill(ln[0]))+'</div>'+(showEn?'<div class="en">'+esc(fill(ln[1]))+'</div>':'')+'</div>';
+}
+function room(label,place,inner,extra){
+ return '<div class="room"><div class="ward"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="3" y="14" width="28" height="12" rx="2" fill="#27456e"/><rect x="3" y="10" width="8" height="8" rx="2" fill="#3a5f93"/><circle cx="25" cy="8" r="4" fill="#3cc4bd"/><rect x="6" y="26" width="3" height="5" fill="#27456e"/><rect x="25" y="26" width="3" height="5" fill="#27456e"/></svg><div><span class="label">'+label+'</span><br>'+place+(extra?' '+extra:'')+'</div></div>'+inner+'</div>';
+}
+
+/* generic scene runner */
+function play(key,scene,label,extra){
+ var r=getRun(key),t=scene.turns[r.i],ln=t.line,note="";r.n=scene.turns.length;
+ if(t.adapt){var pq=scene.turns[r.i-1].opts[r.picks[r.i-1]].q;ln=t.adapt[pq];note=t.note[pq];}
+ var inner='<div class="row between" style="margin-bottom:12px"><div class="dots">'+scene.turns.map(function(_,i){return '<i class="'+(i<=r.i?"on":"")+'"></i>';}).join("")+'</div><button class="link" data-a="ren" data-k="'+key+'">'+(r.en?"Hide":"Show")+' English help</button></div>'+(t.inj?'<div class="inj">'+t.inj+' <span class="tg">Dynamic inject</span></div>':'')+bubble(ln,r.en,t.speaker);
+ if(note)inner+='<div class="small" style="color:#9fb6d3;margin-top:6px">'+note+' <span class="tg">Proposed</span></div>';
+ inner+='<div class="opts">'+t.opts.map(function(o,i){return '<button class="opt" data-a="rpick" data-k="'+key+'" data-v="'+i+'" aria-pressed="'+(r.picked===i)+'"'+(r.picked!==null?" disabled":"")+'>'+esc(fill(o.de))+(r.en?'<small>'+esc(fill(o.en))+'</small>':'')+'</button>';}).join("")+'</div>';
+ if(r.picked!==null)inner+='<div class="fb"><b>Instant score: +'+[0,5,10][t.opts[r.picked].q]+'</b> · '+esc(t.opts[r.picked].fb)+'</div><div class="row" style="margin-top:12px"><button class="btn" data-a="rnext" data-k="'+key+'">'+(r.i===scene.turns.length-1?"Finish scene":"Continue")+'</button></div>';
+ return room(label,scene.place,inner,extra);
+}
+function dimRes(scene,r){return scene.turns.map(function(t,i){var o=t.opts[r.picks[i]];return {d:t.dim,q:o.q,b:bandQ(o.q),fb:o.fb};});}
+function meanBand(ds){var m=ds.reduce(function(a,x){return a+x.q;},0)/ds.length;return m>=1.67?"Proficient":m>=0.8?"Emerging":"Developing";}
+function dimRows(ds){return ds.map(function(d){return '<div class="row between" style="padding:3px 0"><span>'+d.d+'</span>'+chip(d.b)+'</div>';}).join("");}
+function gaps(ds){var g=ds.filter(function(d){return d.q<2;});return g.length?'<ul class="plain">'+g.map(function(d){return '<li><b>'+d.d+':</b> '+esc(d.fb)+'</li>';}).join("")+'</ul>':'<p class="small mute" style="margin:6px 0 0">No major gaps in this scene.</p>';}
+
+/* ---------- Idea 1 ---------- */
+function scenes1(){var p=P[S.prof];return [
+ {t:"Patient communication",ty:"Professional communication",d:"How the candidate speaks with a patient, using what the language course taught.",scene:{place:p.place+" · "+p.title,turns:p.steps}},
+ {t:"Team culture",ty:"Cultural fit at work",d:"Workplace norms in Germany: punctuality, direct clarification, Sie and du. This tests cultural fit more than grammar.",scene:SC.team},
+ {t:"Casual German",ty:"Real-life colloquial German",d:"Slang and informal phrases as colleagues really speak. Standard German exams rarely test this, so it is real-life uncertainty.",scene:SC.slang}];}
+function idea1(){
+ var s=S.i1,pr=P[S.prof],sc=scenes1(),h=intro("Idea 1: Final workplace readiness check","The learner follows the existing Dronalytics German assessments. At the end of the programme they complete a short round of three Infiniqo Situation Rooms. The report shows both sets of evidence side by side.","Dronalytics for the four skills, Infiniqo for the simulation round","Each platform evaluates its own evidence","Once, at the end of the programme");
+ h+=show("Can a language profile be complemented by a workplace simulation that also covers cultural fit and real-life German?","Switch the CEFR level, then play the three scenes: a patient conversation, a team-culture moment and casual German with slang.","The two evidence streams kept separate, and the two scenes that standard exams do not test.");
+ var allDone=sc.every(function(x,i){return getRun("i1s"+i).done;});
+ h+='<div class="stepper">'+["1 Language profile","2 Situation Room round","3 Readiness report"].map(function(t,i){return '<button data-a="i1step" data-v="'+i+'" aria-current="'+(s.step===i?"step":"false")+'"'+(i===2&&!allDone?" disabled":"")+'>'+t+'</button>';}).join("")+'</div>';
+ h+='<p class="cap">'+["What the learner has already done on Dronalytics. This is existing capability.","Three short scenes. Infiniqo's scenario player and scoring are proposed and not yet confirmed.","Both results side by side. No single combined score until a joint method is agreed."][s.step]+'</p>';h+=chrome(s.step===1?"I":"D",["Learner dashboard","Situation Room round","Readiness report"][s.step]);
+ if(s.step===0){
+  var L=LANG[S.cefr];
+  h+='<div class="card stack"><div class="row between"><div><b>'+pr.name+'</b> · '+pr.role+' · Destination: Germany<div class="small mute">Programme progress: 9 of 10 assessments complete</div></div>'+tag("e")+'</div>'+
+  '<div class="row"><span class="label">Current level</span><div class="seg" role="group" aria-label="CEFR level">'+["A1","A2","B1","B2"].map(function(c){return '<button data-a="cefr" data-v="'+c+'" aria-pressed="'+(S.cefr===c)+'">'+c+'</button>';}).join("")+'</div>'+
+  '<label class="chk" style="margin-left:auto"><input type="checkbox" data-a="admin" '+(S.admin?"checked":"")+'> Show admin numbers</label></div>'+
+  '<div class="grid4">'+SK.map(function(k,i){return '<div class="skill"><b>'+k+'</b>'+chip(band(L[i]))+(S.admin?'<div class="num">'+L[i]+' / 100 (demo)</div>':'')+'</div>';}).join("")+'</div>'+
+  '<div class="note">Learners see labels. Numbers are for the admin view only.</div>'+
+  '<div class="card" style="background:var(--accent-soft);border-color:transparent"><div class="row between"><div><b>Workplace readiness round: pending</b><div class="small mute">Three scenes: patient communication, team culture, casual German. Designed for B1 and B2 learners.</div></div>'+tag("p")+'<button class="btn" data-a="i1step" data-v="1">Start round</button></div></div></div>';
+ }
+ if(s.step===1){
+  h+='<div class="scn" style="margin-bottom:12px">'+sc.map(function(x,i){var d=getRun("i1s"+i).done,prev=i===0||getRun("i1s"+(i-1)).done;return '<button data-a="i1scene" data-v="'+i+'" aria-pressed="'+(s.scene===i)+'"'+(prev?"":" disabled")+'><b>Scene '+(i+1)+': '+x.t+'</b><span>'+x.ty+(d?" · complete":"")+'</span></button>';}).join("")+'</div>';
+  var cur=sc[s.scene],key="i1s"+s.scene,r=getRun(key);
+  h+='<div class="row" style="margin-bottom:10px"><span class="tag t-p">'+cur.ty+'</span><span class="small mute">'+cur.d+'</span></div>';
+  if(!r.done)h+=play(key,cur.scene,"Infiniqo Situation Room");
+  else{var ds=dimRes(cur.scene,r);h+='<div class="card stack"><div class="row between"><b>Scene complete: '+cur.t+'</b>'+chip(meanBand(ds))+'</div>'+dimRows(ds)+gaps(ds)+
+   (s.scene<2?'<div><button class="btn" data-a="i1scene" data-v="'+(s.scene+1)+'">Next scene</button></div>':'<div><button class="btn" data-a="i1step" data-v="2">View readiness report</button></div>')+'</div>';}
+  h+='<div class="row" style="margin-top:10px">'+tag("p")+tag("c")+'<span class="small mute">Scenario player, branching and scoring are placeholders. [INFINIQO UI PLACEHOLDER]</span></div>';
+ }
+ if(s.step===2&&allDone){
+  var L2=LANG[S.cefr],res=sc.map(function(x,i){var ds=dimRes(x.scene,getRun("i1s"+i));return {x:x,ds:ds,b:meanBand(ds)};}),mi=L2.indexOf(Math.min.apply(null,L2)),ma=L2.indexOf(Math.max.apply(null,L2));
+  var weak=res.slice().sort(function(a,b){return RANK[a.b]-RANK[b.b];})[0];
+  var msg={"Patient communication":"Practise follow-up questions and explaining next steps.","Team culture":"Brief the candidate on German workplace norms: arriving early, direct questions and Sie/du.","Casual German":"Expose the candidate to colloquial German, including regional greetings and common slang."};
+  h+='<div class="card stack"><div class="row between"><div><b>Candidate readiness profile</b><div class="small mute">'+pr.name.toUpperCase()+' · '+pr.role.toUpperCase()+' · '+S.cefr+' · GERMANY</div></div><span class="demo">Demonstration data</span></div>'+
+  '<div class="grid2"><div class="card"><div class="row between"><b>Dronalytics language profile</b>'+tag("e")+'</div><div class="stack" style="gap:8px;margin-top:10px">'+SK.map(function(k,i){return '<div class="row between"><span>'+k+'</span>'+chip(band(L2[i]))+'</div>';}).join("")+'</div></div>'+
+  '<div class="card"><div class="row between"><b>Infiniqo simulation round</b>'+tag("c")+'</div><div class="stack" style="gap:8px;margin-top:10px">'+res.map(function(r){return '<div class="row between"><span>'+r.x.t+'<div class="small mute">'+r.x.ty+'</div></span>'+chip(r.b)+'</div>';}).join("")+'</div></div></div>'+
+  '<div><span class="label">Interpretation</span><p style="margin:4px 0 0">German-language results are relatively consistent, with '+SK[ma]+' strongest and '+SK[mi]+' needing most attention. In the simulation round the weakest area was <b>'+weak.x.t.toLowerCase()+'</b> ('+weak.b.toLowerCase()+'). Suggested focus: '+msg[weak.x.t]+'</p></div>'+
+  '<div class="card" style="background:var(--tp-bg);border-color:transparent"><div class="row between"><b>Why scenes 2 and 3 matter</b>'+tag("p")+'</div><p class="small" style="margin:6px 0 0">A candidate can pass every language test and still be caught out by workplace norms or by casual German. These scenes surface that before deployment.</p><div class="label" style="margin-top:10px">Colloquial terms met in scene 3</div><div class="gl" style="margin-top:6px">'+GLOSS.map(function(g){return '<b>'+g[0]+'</b><span>'+g[1]+'</span>';}).join("")+'</div></div>'+
+  '<div class="note">Results are shown separately on purpose. A combined average would mix different evidence and scales until both teams agree a method.</div>'+
+  '<div class="row"><div class="ph">[JOINT SCORING RUBRIC TO BE DEFINED]</div><div class="ph">[AXON RESULT EXPORT TO BE CONFIRMED]</div><button class="btn alt" data-a="i1restart" style="margin-left:auto">Restart</button></div></div>';
+ }
+ return h+cta();
+}
+
+/* ---------- Idea 2 ---------- */
+var CHN=["Berufe und Familie","Wohnen und Umgebung","Einkaufen und Essen","Termine und Verabredungen","Gesundheit: Beim Arzt","Unterwegs in der Stadt","Arbeit und Bewerbung","Telefonieren und Nachrichten","Wohnung suchen","Wiederholung und Probetest"];
+var CHE=["Jobs and family","Housing and neighbourhood","Shopping and food","Appointments and plans","Health: at the doctor","Getting around town","Work and applications","Phone calls and messages","Finding a flat","Revision and mock test"];
+var CHD=[["Strong",82],["Proficient",68],["Proficient",71],["Proficient",66],["Strong",79],["Proficient",64]];
+var INJ3=[null,"The call bell rings in another room while you are mid-conversation.","The doctor is at the door and wants your update now."];
+var INJ=[null,"A phone rings in the corridor and the doctor glances at the clock.","The platform announcement changes while you are still talking."];
+var CHACT=["Role-play rescheduling an appointment by phone: give a reason, propose an alternative.","Practise describing symptoms: what it is, since when, how strong.","Practise confirming an announcement by repeating it back and asking one question."];
+var I2T=[
+ {dim:"Chapter 4: Termine und Verabredungen",speaker:"Praxis Dr. Lange, on the phone",line:["Praxis Dr. Lange, guten Tag. Ihr Termin morgen um zehn Uhr geht leider nicht. Könnten Sie am Donnerstag um halb drei kommen?","Dr. Lange's practice, good day. Your appointment tomorrow at ten unfortunately cannot happen. Could you come on Thursday at half past two?"],
+  opts:[{de:"Donnerstag um halb drei passt leider nicht, da arbeite ich. Hätten Sie am Freitagvormittag einen Termin?",en:"Thursday at half past two does not suit, I am working. Do you have an appointment on Friday morning?",q:2,fb:"Declines politely, gives the reason and proposes an alternative."},
+        {de:"Nein, das geht nicht.",en:"No, that is not possible.",q:1,fb:"Clear, but abrupt. No reason and no alternative offered."},
+        {de:"Ja, okay.",en:"Yes, okay.",q:0,fb:"Agrees to a slot that clashes with work, so the appointment would be missed."}]},
+ {dim:"Chapter 5: Gesundheit, Beim Arzt",speaker:"Doctor",line:["Guten Tag. Was fehlt Ihnen denn? Und seit wann haben Sie die Beschwerden?","Good day. What is wrong? And since when have you had the complaints?"],
+  opts:[{de:"Ich habe seit drei Tagen Halsschmerzen und leichtes Fieber. Schlucken tut weh.",en:"I have had a sore throat and a slight fever for three days. Swallowing hurts.",q:2,fb:"Names the problem, the duration and what hurts. Exactly what the doctor asks."},
+        {de:"Mein Hals ist schlecht. Schon lange.",en:"My throat is bad. For a long time.",q:1,fb:"Understood the question, but 'schon lange' is vague and the symptom is not specific."},
+        {de:"Mir geht es nicht gut.",en:"I am not feeling well.",q:0,fb:"Does not answer what or since when. The doctor has to ask again."}]},
+ {dim:"Chapter 6: Unterwegs in der Stadt",speaker:"Station staff",line:["Der ICE nach Frankfurt fällt leider aus. Der nächste Zug fährt in vierzig Minuten von Gleis sieben.","The ICE to Frankfurt is unfortunately cancelled. The next train leaves in forty minutes from platform seven."],
+  opts:[{de:"Danke. Ich habe verstanden: Gleis sieben, in vierzig Minuten. Gilt meine Fahrkarte auch für diesen Zug?",en:"Thanks. I understood: platform seven, in forty minutes. Is my ticket valid for this train too?",q:2,fb:"Repeats the key facts back and asks the one question that matters."},
+        {de:"Gleis sieben, okay. Danke.",en:"Platform seven, okay. Thank you.",q:1,fb:"Catches the platform, but does not confirm the time or the ticket."},
+        {de:"Wie bitte? Ich verstehe nicht.",en:"Pardon? I do not understand.",q:0,fb:"Says nothing specific about what was missed, so the staff member cannot help."}]}];
+function i2scene(){
+ return {place:"Everyday situations · Checkpoint 2",turns:I2T.map(function(t,i){var o=Object.assign({},t);o.inj=INJ[i];o.ch=i+3;return o;})};
+}
+function idea2(){
+ var s=S.i2,cn=CHN,pr=P[S.prof],sc=i2scene(),r=getRun("i2s");
+ var h='<div class="intro"><h2>Idea 2: one Infiniqo checkpoint for every three Dronalytics assessments</h2></div>';
+ h+='<div class="stepper">'+["1 Learner lobby","2 Situation Room checkpoint","3 Chapter view"].map(function(t,i){return '<button data-a="i2step" data-v="'+i+'" aria-current="'+(s.step===i?"step":"false")+'"'+(i>0&&i===2&&!r.done?" disabled":"")+'>'+t+'</button>';}).join("")+'</div>';
+ if(s.step===0){
+  h+=chrome("D","Learner lobby · "+pr.name+" · Programme track");
+  var g=[[0,1,2],[3,4,5],[6,7,8]];
+  h+=g.map(function(ids,gi){
+   var cp=gi===0?"Completed":gi===1?(r.done?"Completed":"Available now"):"Locked until assessments 7 to 9 are done";
+   var act=gi===1?(r.done?'<button class="btn alt" data-a="i2step" data-v="2">View chapter view</button>':'<button class="btn" data-a="i2step" data-v="1">Start checkpoint</button>'):'';
+   return '<div class="card stack" style="margin-bottom:12px"><div class="row between"><b>Dronalytics assessments '+(ids[0]+1)+' to '+(ids[2]+1)+'</b>'+tag("e")+'</div><div class="grid3">'+
+   ids.map(function(i){var d=CHD[i];return '<div class="skill"><span class="small mute">Assessment '+(i+1)+'</span><b>'+cn[i]+'</b><div class="small mute">'+CHE[i]+'</div>'+(d?chip(d[0]):'<span class="band b-Pending">Upcoming</span>')+'</div>';}).join("")+'</div>'+
+   '<div class="room" style="padding:12px"><div class="row between"><div><b>Infiniqo checkpoint '+(gi+1)+'</b> '+tag("p")+'<div class="small" style="color:#9fb6d3">Situation Room on chapters '+(ids[0]+1)+' to '+(ids[2]+1)+' · '+cp+'</div></div>'+(gi===0?'<span class="band b-Proficient">Proficient</span>':act)+'</div></div></div>';
+  }).join("");
+  h+='<div class="card"><div class="row between"><div><span class="small mute">Assessment 10</span><br><b>'+cn[9]+'</b><div class="small mute">'+CHE[9]+'</div></div><span class="band b-Pending">Upcoming</span></div></div>';
+  h+='<p class="small mute">Chapter titles follow a general coursebook pattern (modules of three lessons) and are illustrative. Replace with the GIZ centre syllabus. <span class="tag t-c">To be confirmed</span></p>';
+ }
+ if(s.step===1){
+  h+=chrome("I","Situation Room · Checkpoint 2 · chapters 4 to 6");
+  if(!r.done)h+=play("i2s",sc,"Infiniqo Situation Room");
+  else h+='<div class="card stack"><b>Checkpoint complete</b><p class="mute" style="margin:0">Each decision was tied to one of the three chapters. Open the chapter view to see them next to the Dronalytics results.</p><div><button class="btn" data-a="i2step" data-v="2">View chapter view</button></div></div>';
+  h+='<div class="row" style="margin-top:10px">'+tag("p")+tag("c")+'<span class="small mute">Scenario player and scoring are placeholders. [INFINIQO UI PLACEHOLDER]</span></div>';
+ }
+ if(s.step===2&&r.done){
+  h+=chrome("D","Chapter view · Dronalytics results with Infiniqo evidence");
+  var gaps=0;
+  h+='<div class="card stack"><div class="row between"><div><b>Checkpoint 2: chapters 4 to 6</b><div class="small mute">Each chapter has a Dronalytics assessment and a decision in the Situation Room.</div></div><span class="demo">Demonstration data</span></div><label class="chk"><input type="checkbox" data-a="admin" '+(S.admin?"checked":"")+'> Teacher view: show scores</label><div style="overflow-x:auto"><table><thead><tr><th>Chapter</th><th>Dronalytics assessment</th><th>Infiniqo decision</th><th>Reading</th></tr></thead><tbody>'+
+  sc.turns.map(function(t,i){
+   var d=CHD[i+3],q=t.opts[r.picks[i]].q,known=RANK[d[0]]>=2,flag=known&&q<2;if(flag)gaps++;
+   return '<tr><td><b>'+cn[i+3]+'</b><div class="small mute">Chapter '+(i+4)+' · '+CHE[i+3]+'</div></td><td>'+chip(d[0])+(S.admin?'<div class="num">'+d[1]+' / 100 (demo)</div>':'')+'<div class="small mute">Chapter assessment, 4 skills</div></td><td>'+chip(bandQ(q))+(S.admin?'<div class="num">'+[0,5,10][q]+' / 10 (demo)</div>':'')+'<div class="small mute">'+esc(t.opts[r.picks[i]].fb)+'</div></td><td>'+(flag?'<span class="band b-Emerging">Known, not applied</span><div class="small" style="margin-top:4px">'+CHACT[i]+'</div>':'<span class="band b-Strong">In step</span>')+'</td></tr>';}).join("")+'</tbody></table></div>'+
+  '<div class="note'+(gaps?' warn':'')+'">'+(gaps?gaps+' of 3 chapters show a gap between what the learner knows and what they did under scenario pressure.':'The scenario decisions match the chapter results.')+'</div>'+
+  '<div class="row"><span class="small mute">Two separate sources of evidence, shown side by side. No combined score.</span><div class="ph">[JOINT SCORING AND CHAPTER TAGGING TO BE DEFINED]</div><button class="btn alt" data-a="i2restart" style="margin-left:auto">Replay checkpoint</button></div></div>';
+ }
+ return h+cta();
+}
+
+/* ---------- Idea 3 ---------- */
+var DAL=["BAD","PARTIAL","GOOD"],ESV=[0,0.5,1],TIMES=[18,24,31];
+function i3scene(){var p=P[S.prof];return {place:p.place+" · "+p.title,turns:p.steps.map(function(t,i){return {dim:t.dim,line:t.line,opts:t.opts,inj:INJ3[i],speaker:"Patient"};})};}
+function i3perf(sc,r){var m=sc.turns.reduce(function(a,t,i){return a+ESV[t.opts[r.picks[i]].q];},0)/sc.turns.length*100;return m;}
+function idea3(){
+ var s=S.i3,pr=P[S.prof],sc=i3scene(),r=getRun("i3s"),ready=r.done&&s.confSet;
+ var h='<div class="intro"><h2>Idea 3: Infiniqo delivers the assessment, Dronalytics evaluates and analyses</h2></div>';
+ h+='<div class="stepper">'+["1 Infiniqo assessment","2 Evidence to Dronalytics","3 Evaluation console","4 Reports"].map(function(t,i){return '<button data-a="i3step" data-v="'+i+'" aria-current="'+(s.step===i?"step":"false")+'"'+(i>0&&!ready?" disabled":"")+'>'+t+'</button>';}).join("")+'</div>';
+ if(s.step===0){
+  h+=chrome("I","Assessment · German for Healthcare Professionals");
+  if(!r.done)h+=play("i3s",sc,"Infiniqo Situation Room");
+  else if(!s.confSet){
+   h+='<div class="room"><b>How well do you think you handled this scene?</b><div class="small" style="color:#9fb6d3;margin:4px 0 14px">Your estimate is private. Be honest with yourself.</div><input type="range" min="0" max="100" value="'+(s.conf===null?50:s.conf)+'" data-a="i3conf" aria-label="Your estimate" style="width:100%"><div class="row between small" style="color:#9fb6d3"><span>0 Developing</span><span>40 Emerging</span><span>60 Proficient</span><span>75 Strong</span></div><div class="row" style="margin-top:14px"><button class="btn" data-a="i3confok"'+(s.conf===null?" disabled":"")+'>Submit estimate</button>'+tag("p")+'</div></div>';
+  } else h+='<div class="card"><b>Assessment submitted.</b> Open the evidence handover.</div>';
+  h+='<div class="row" style="margin-top:10px">'+tag("c")+'<span class="small mute">Sections, scoring and the confidence step are proposed. AXON template not confirmed.</span></div>';
+ }
+ if(s.step===1&&ready){
+  var full=s.evid==="full";
+  h+=chrome("I","Telemetry sent to Dronalytics");
+  h+='<div class="card stack"><div class="row between"><div><b>Decision telemetry</b><div class="small mute">One row per decision, as AXON records each action as evidence.</div></div>'+tag("c")+'</div><div class="row"><span class="label">What AXON can export</span><div class="seg" role="group" aria-label="Evidence level"><button data-a="i3evid" data-v="dec" aria-pressed="'+!full+'">Decisions only</button><button data-a="i3evid" data-v="full" aria-pressed="'+full+'">Decisions plus written and spoken responses</button></div></div>'+
+  '<div style="overflow-x:auto"><table><thead><tr><th>Node</th><th>Role</th><th>Inject</th><th>Option</th><th>Time to decide</th><th>AXON score</th></tr></thead><tbody>'+
+  sc.turns.map(function(t,i){return '<tr><td>N'+(i+1)+'</td><td>'+t.speaker+'</td><td>'+(t.inj?"yes":"none")+'</td><td>'+["A","B","C"][r.picks[i]]+'</td><td>'+TIMES[i]+' s</td><td>+'+[0,5,10][t.opts[r.picks[i]].q]+'</td></tr>';}).join("")+
+  (full?'<tr><td>N3</td><td>Learner</td><td>none</td><td>written_note</td><td>62 s</td><td>-</td></tr><tr><td>N2</td><td>Learner</td><td>none</td><td>audio_ref</td><td>41 s</td><td>-</td></tr>':'')+'</tbody></table></div>'+
+  '<div class="grid2"><div><span class="label">Dronalytics can</span><ul class="check"><li>Score each decision against the expert key</li><li>Label decision accuracy</li><li>Compare estimate with performance</li>'+(full?'<li>Grade written and spoken German with its rubrics</li>':'')+'</ul></div><div>'+(full?'':'<span class="label">Dronalytics cannot</span><ul class="check no"><li>Grade the learner\'s own written or spoken German</li></ul>')+'</div></div>'+
+  '<div class="row"><div class="ph">[AXON EXPORT, API OR WEBHOOK TO BE CONFIRMED]</div><button class="btn" data-a="i3step" data-v="2" style="margin-left:auto">Open Dronalytics evaluation</button></div></div>';
+ }
+ if(s.step===2&&ready){
+  var full2=s.evid==="full",perf=i3perf(sc,r),matched=sc.turns.filter(function(t,i){return t.opts[r.picks[i]].q===2;}).length,ccg=Math.round(Math.abs(s.conf-perf));
+  h+=chrome("D","Evaluation console · "+pr.name);
+  h+='<div class="card stack"><div class="row between"><b>Decision evidence</b><span class="demo">Demonstration data</span></div><div style="overflow-x:auto"><table><thead><tr><th>Decision</th><th>Chosen</th><th>Evidence score</th><th>Decision alignment</th></tr></thead><tbody>'+
+  sc.turns.map(function(t,i){var q=t.opts[r.picks[i]].q;return '<tr><td>'+t.dim+'</td><td>'+esc(fill(t.opts[r.picks[i]].de))+'</td><td>'+ESV[q].toFixed(1)+'</td><td>'+['<span class="band b-Developing">BAD</span>','<span class="band b-Emerging">PARTIAL</span>','<span class="band b-Strong">GOOD</span>'][q]+'</td></tr>';}).join("")+'</tbody></table></div>'+
+  '<div class="grid3"><div class="skill"><b>Performance</b>'+chip(band(perf))+'</div><div class="skill"><b>Decisions matched</b>'+matched+' of '+sc.turns.length+'</div><div class="skill"><b>Calibration</b>'+(ccg<=12?"Well calibrated":s.conf>perf?"Expected more than arrived":"Expected less than arrived")+'</div></div>'+
+  '<div class="small mute">Rule-based, as in Dronalytics today. Mapping Infiniqo decisions to evidence scores is proposed. The real hand has six questions.</div>'+
+  (full2?'<div class="card" style="background:var(--tp-bg);border-color:transparent"><div class="row between"><b>Written note, graded with the writing rubric</b>'+tag("p")+'</div><div class="grid2" style="margin-top:8px"><div class="small">Content accuracy 0.72<br>Reasoning quality 0.60<br>Structure and clarity 0.66</div><div class="small">Grader confidence <b>0.58</b><br><span class="band b-Emerging">Below 0.60: sent to human review</span></div></div></div>':'<div class="note warn">Decisions only. The learner\'s own written and spoken German is not evaluated in this mode.</div>')+
+  '<div><button class="btn alt" data-a="i3step" data-v="3">View reports</button></div></div>';
+ }
+ if(s.step===3&&ready){
+  var perf2=i3perf(sc,r),b=band(perf2),m2=sc.turns.filter(function(t,i){return t.opts[r.picks[i]].q===2;}).length,cc=Math.round(Math.abs(s.conf-perf2));
+  var map={Strong:["Strong","Z1 Ready Performer","High"],Proficient:["Competent","Z1 Ready Performer","Moderate"],Emerging:["Developing","Z3 Emerging Independent","Low to Moderate"],Developing:["Fragile","Z4 At Risk","Low"]}[b];
+  h+=chrome("D","Learner report · "+pr.name);
+  h+='<div class="card stack"><div class="row between"><b>Your results</b><span class="demo">Demonstration data</span></div>'+
+  '<div class="grid3"><div class="skill"><b>Performance</b>'+chip(b)+'</div><div class="skill"><b>Decision quality</b>'+m2+' of '+sc.turns.length+' of your decisions were well-matched to your ability.</div><div class="skill"><b>Calibration</b>'+(cc<=12?"Well calibrated. Your estimate matched your performance.":s.conf>perf2?"You expected more than arrived. Your actual performance was "+b+".":"You expected less than arrived. Your actual performance was "+b+".")+'</div></div>'+
+  (s.stage3?'<div class="card" style="background:var(--accent-soft);border-color:transparent"><b>After the whole group finished</b><div class="grid3" style="margin-top:8px"><div><span class="label">Capability index</span><br><b>'+map[0]+'</b></div><div><span class="label">Zone</span><br><b>'+map[1]+'</b></div><div><span class="label">Readiness</span><br><b>'+map[2]+'</b></div></div><div class="small mute" style="margin-top:6px">Demonstration mapping, not the real formula.</div></div>':'<div class="card"><b>Capability index pending</b><div class="small mute">It will be available once all learners in your group complete this assessment.</div></div>')+
+  '<div class="row"><button class="btn alt" data-a="i3stage">'+(s.stage3?"Hide group results":"Complete the group (demo)")+'</button><button class="btn alt" data-a="i3restart" style="margin-left:auto">Restart</button></div>'+
+  (s.stage3?'<div><span class="label">Admin: zone distribution for this group</span><div style="display:flex;height:14px;border-radius:7px;overflow:hidden;margin-top:6px"><i style="width:34%;background:var(--str)"></i><i style="width:22%;background:var(--eme)"></i><i style="width:28%;background:var(--pro)"></i><i style="width:16%;background:var(--dev)"></i></div><div class="small mute" style="margin-top:4px">Ready performer 34% · Assisted 22% · Emerging independent 28% · At risk 16%</div></div>':'')+'</div>';
+ }
+ return h+cta();
+}
+
+/* ---------- Idea 4 ---------- */
+function idea4(){
+ var s=S.i4,k=s.pack,pk=PK[k],pr=P[S.prof],h=intro("Idea 4: Beyond the classroom, three scenario packs","Infiniqo builds immersive scenarios for situations that language courses rarely test: daily life in Germany, urgent escalation at work and the job interview. Dronalytics evaluates the German and the behaviour in each.","Infiniqo builds the environment, characters and branching","Dronalytics evaluates with pack-specific rubrics","Before or after arrival, as an add-on to training");
+ h+=show("Can simulations test German beyond the classroom: daily life, urgent situations and job interviews?","Pick a pack, play the short scene, then read the Dronalytics evaluation. In the interview pack, retry to see improvement across attempts.","Evaluation that fits each pack: gaps in practical German, escalation behaviour, and progress between interview attempts.");
+ h+='<div class="scn" style="margin-bottom:14px">'+[1,2,3].map(function(n){return '<button data-a="i4pack" data-v="'+n+'" aria-pressed="'+(k===n)+'"><b>'+n+'. '+PK[n].name+'</b><span>'+PK[n].sub+'</span></button>';}).join("")+'</div>';
+ h+='<div class="card stack"><div class="grid2"><div><span class="label">The problem</span><p style="margin:4px 0 0">'+pk.problem+'</p></div><div><span class="label">The solution</span><p style="margin:4px 0 0">'+pk.solution+'</p></div></div>'+
+  '<div><span class="label">'+(k===1?"Example situations":k===2?"The learner must":"Possible interview stages")+'</span><div class="chips" style="margin-top:6px">'+pk.ex.map(function(x){return '<span>'+x+'</span>';}).join("")+'</div></div>'+
+  '<div class="grid2"><div class="card"><div class="row between"><b>Infiniqo</b>'+tag("p")+'</div><ul class="plain">'+pk.inf.map(function(x){return '<li>'+x+'</li>';}).join("")+'</ul></div><div class="card"><div class="row between"><b>Dronalytics</b>'+tag("p")+'</div><ul class="plain">'+pk.dro.map(function(x){return '<li>'+x+'</li>';}).join("")+'</ul></div></div></div>';
+ var scene,key,label,pre="";
+ if(k===1){
+  scene=pk.scenes[s.sub];key="p1"+s.sub;
+  var ds1=["a","b"].map(function(x){return getRun("p1"+x).done;});
+  pre='<div class="card" style="margin-top:14px"><div class="row between"><div><b>Virtual identity:</b> '+pr.name+', new arrival in Hamburg<div class="small mute">Today\'s objectives</div></div>'+tag("p")+'</div><div class="scn" style="margin-top:8px">'+["a","b"].map(function(x,i){return '<button data-a="i4sub" data-v="'+x+'" aria-pressed="'+(s.sub===x)+'"><b>'+(ds1[i]?"✓ ":"")+pk.scenes[x].label+'</b><span>'+(ds1[i]?"Complete":"Playable")+'</span></button>';}).join("")+'</div><div class="small mute" style="margin-top:8px">Also in the full concept, not built here: supermarket, public transport announcements, neighbours. Scenes would be interconnected, for example the registration paper is needed by the landlord.</div></div>';
+  label="Infiniqo virtual Germany";
+ } else if(k===2){scene=sc2();key="p2";label="Infiniqo emergency scenario";}
+ else {scene=pk.scene;key="p3";label="Infiniqo interview room";}
+ var r=getRun(key);
+ h+=pre+chrome(r.done?"D":"I",r.done?"Evaluation":"Scenario")+'<div style="margin-top:8px">';
+ if(!r.done)h+=play(key,scene,label,k===2?'<span class="tg">Time-limited (proposed)</span>':'');
+ else{
+  var ds=dimRes(scene,r);
+  h+='<div class="card stack"><div class="row between"><div><b>Dronalytics evaluation</b><div class="small mute">'+(k===1?pk.scenes[s.sub].label:k===2?"Escalation scene":"Interview")+' · '+pr.name+'</div></div><div class="row">'+chip(meanBand(ds))+tag("p")+'</div></div>'+dimRows(ds);
+  if(k===2)h+='<div><span class="label">Escalation behaviour</span><div style="margin-top:4px">'+ESC.map(function(e,i){var q=ds[ESCT[i]].q;return '<div class="row between" style="padding:3px 0"><span>'+e+'</span>'+chip(bandQ(q))+'</div>';}).join("")+'</div></div>';
+  h+='<div><span class="label">Areas where the learner needs help</span>'+gaps(ds)+'</div>';
+  if(k===3){
+   var allA=s.att.concat([ds.map(function(d){return d.q;})]);
+   h+='<div><span class="label">Improvement between attempts</span><div style="overflow-x:auto"><table><thead><tr><th>Dimension</th>'+allA.map(function(_,i){return '<th>Attempt '+(i+1)+'</th>';}).join("")+'</tr></thead><tbody>'+ds.map(function(d,j){return '<tr><td>'+d.d+'</td>'+allA.map(function(a){return '<td>'+chip(bandQ(a[j]))+'</td>';}).join("")+'</tr>';}).join("")+'</tbody></table></div></div>'+
+   '<div class="note">Confidence-related indicators such as answer length and hesitation would come from the spoken response. Not simulated here. <span class="tag t-c">To be confirmed</span></div>';
+  }
+  h+='<div class="row"><div class="ph">[PACK RUBRIC TO BE DEFINED JOINTLY]</div>'+(k===3?'<button class="btn" data-a="i4retry" style="margin-left:auto">Save attempt and retry</button>':'<button class="btn alt" data-a="rreset" data-k="'+key+'" style="margin-left:auto">Replay scene</button>')+'</div></div>';
+ }
+ h+='</div><div class="row" style="margin-top:10px">'+tag("c")+'<span class="small mute">Scenarios, characters and branching are illustrative and not confirmed Infiniqo content.</span></div>';
+ return h+cta();
+}
+
+function render(){
+ var app=document.getElementById("app"),h=head();
+ h+=(S.tab===1?idea1():S.tab===2?idea2():S.tab===3?idea3():idea4());
+ var y=window.scrollY;app.innerHTML=h;window.scrollTo(0,y);
+}
+var A={
+ tab:function(v){S.tab=+v;},
+ prof:function(v){S.prof=v;resetSims();},
+ cefr:function(v){S.cefr=v;},
+ admin:function(v,el){S.admin=el.checked;},
+ cta:function(){S.asked=S.tab;},
+ ren:function(v,el){var r=getRun(el.dataset.k);r.en=!r.en;},
+ rpick:function(v,el){getRun(el.dataset.k).picked=+v;},
+ rnext:function(v,el){var r=getRun(el.dataset.k);r.picks.push(r.picked);r.picked=null;if(r.i>=r.n-1)r.done=true;else r.i++;},
+ rreset:function(v,el){delete S.run[el.dataset.k];},
+ i1step:function(v){S.i1.step=+v;},
+ i1scene:function(v){S.i1.scene=+v;},
+ i1restart:function(){for(var k in S.run){if(k.indexOf("i1s")===0)delete S.run[k];}S.i1={step:0,scene:0};},
+ i2sel:function(v){S.i2.sel=v;},
+ i3en:function(){S.i3.en=!S.i3.en;},
+ i3mode:function(v){var t=document.getElementById("i3text");if(t)S.i3.text=t.value;S.i3.mode=v;S.i3.msg="";},
+ i3pick:function(v){S.i3.picked=+v;S.i3.msg="";},
+ i3rec:function(){S.i3.rec=!S.i3.rec;if(!S.i3.rec)S.i3.recorded=true;S.i3.msg="";},
+ i3submit:function(){var s=S.i3,t=document.getElementById("i3text");if(t)s.text=t.value;
+  var ok=(s.mode==="choice"&&s.picked!==null)||(s.mode==="text"&&(s.text||"").trim().length>0)||(s.mode==="speak"&&s.recorded&&!s.rec);
+  if(!ok){s.msg=s.mode==="choice"?"Choose a response first.":s.mode==="text"?"Type a response first.":"Record and stop the mock recording first.";return;}
+  s.submitted=true;s.step=1;s.msg="";},
+ i3go:function(v){S.i3.step=+v;},
+ i3evid:function(v){S.i3.evid=v;},
+ i3cand:function(v){S.i3.cand=+v;},
+ i3runeval:function(){S.i3.evald[S.i3.cand]=true;},
+ i3scen:function(v){S.i3.scen=v;},
+ i4pack:function(v){S.i4.pack=+v;},
+ i4sub:function(v){S.i4.sub=v;},
+ i4retry:function(){var r=getRun("p3"),sc=PK[3].scene;S.i4.att.push(dimRes(sc,r).map(function(d){return d.q;}));delete S.run.p3;}
+};
+A.i2step=function(v){S.i2.step=+v;};
+A.i2restart=function(){delete S.run.i2s;S.i2.step=1;};
+A.i3step=function(v){S.i3.step=+v;};
+A.i3evid=function(v){S.i3.evid=v;};
+A.i3conf=function(v,el){S.i3.conf=+el.value;};
+A.i3confok=function(){S.i3.confSet=true;S.i3.step=1;};
+A.i3stage=function(){S.i3.stage3=!S.i3.stage3;};
+A.i3restart=function(){delete S.run.i3s;S.i3={step:0,evid:S.i3.evid,conf:null,confSet:false,stage3:false};};
+document.addEventListener("click",function(e){
+ var t=e.target.closest("[data-a]");if(!t||t.disabled)return;
+ if(t.tagName==="INPUT")return;
+ var f=A[t.dataset.a];if(f){f(t.dataset.v,t);render();}
+});
+document.addEventListener("change",function(e){
+ var t=e.target;if(t.tagName==="INPUT"&&t.dataset.a){A[t.dataset.a](t.dataset.v,t);render();}
+});
+render();
+</script>
+</body>
+</html>
